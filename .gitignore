@@ -1,0 +1,43 @@
+# Controlled-access and raw omics data (NEVER commit)
+*.h5ad
+*.rds
+*.RData
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bai
+*.bed
+*.bigWig
+*.bw
+*.wig
+*.csv
+*.tsv
+*.csv.gz
+*.tsv.gz
+*.xlsx
+*.xls
+
+# Build / binary / manuscript outputs
+*.pdf
+*.png
+*.tiff
+*.tif
+*.svg
+*.docx
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+
+# Python / R caches
+__pycache__/
+*.py[cod]
+.Rhistory
+.RData
+.Rproj.user/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

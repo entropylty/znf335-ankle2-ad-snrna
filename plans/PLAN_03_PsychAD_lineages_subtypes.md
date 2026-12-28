@@ -1,0 +1,10 @@
+# PsychAD MSSM DLPFC | 2026-12-15 | 建模前冻结
+只写本目录。冻结前只查输入结构、哈希、覆盖可行性及历史结果。以供体为单位，332 病理 AD vs 264 Control，ZNF335、ANKLE2，α=0.05，双侧，单项95%区间。无事后合并、筛选、换协变量或探索性重分组。脚本先验 PLAN.sha256；数据按 receipt.outputs 验 SHA256，核表逐供体重建两层计数，核对历史宽表、IN 与既有 DE。缺失组合在覆盖表按零核处理，模型只纳入该类型≥20核的供体，表达零值保留。覆盖列按全量核、合格供体分组数、合格供体检测率（各自及均>0）和深度中位数。
+- 主谱系顺序 IN EN Micro Astro Oligo OPC。PVM Adaptive Mural Endo 只描述，不并入 Micro。亚型依次 IN_ADARB2 IN_LAMP5_LHX6 IN_LAMP5_RELN IN_PVALB IN_PVALB_CHC IN_SST IN_VIP。
+- DE：每类独立 quasi-Poisson log 均值，原始 UMI，offset ln(library_raw_sum)，截距+AD+连续年龄+男；HC3 (score/(1-h))，不重复乘离散系数，除 ln2；敏感性同设计 OLS log2(CPM+1) HC3，非计数倍数。t(n−4)。主谱系附 Holm12、历史 IN 附 Holm2；亚型 Holm14 为总体，另报基因内 Holm7。各敏感性独立同规模校正，不替代主检验。
+- 跨谱系：每对共同合格供体堆叠，类型特异截距、AD、年龄、性别，偏置同上；等价分块解，按供体合计各块影响量形成联合 sandwich，CR1=G/(G−1)×(N−1)/(N−p)，G供体数，N堆叠行数，p=4×类型数；t(G−1)。Δ=IN AD log2FC−对方 AD log2FC。EN/Micro×两基因 Holm4，Astro/Oligo/OPC×两基因 Holm6。敏感性：六类共同合格集重做各二块对比；各对供体 log2(CPM+1) 差值回归 AD+年龄+性别，HC3 t(n−4)。交互不等于两侧各自显著或反向调控；另列配对集两侧效应。
+- 亚型：全合格行不平衡七块堆叠，同上 CR1，联合检验7条AD斜率相同，6自由度 Wald χ²，跨两基因 Holm2。预设 SST、PVALB 各减其余六亚型等权平均斜率，t(G−1)，两基因 Holm4；补列其与其余各型逐对差（去重保留 SST−PVALB，11对×2，Holm22），使用同一七块协方差。支持性对比不取代全局。
+- 固定组成：以全部344503核的七亚型合并核比例为同一固定目标（只定义权重，不给低覆盖者拟合）；合格行分型预测每百万 UMI 表达，在同一596人的年龄性别经验分布下分别置AD=1/0，先平均再按权重相加，取log2比。按组分层抽供体，联动全部亚型，重拟合，固定目标人群和权重，5000次百分位CI，PCG64 20261215。逐核去除每一型，全量剩余核重汇总，广义IN重新≥20核，主DE模型，报告名义CI与Holm14；方向、区间、校正分开判断。
+- 共表达：按类型及组(AD、Control)分层，沿用历史方法，CPM平均秩分别残差化（截距、年龄、男、ln深度），残差Pearson；近似t(n−5)，描述性。各层PCG64 2026121500+层序号(0起，先谱系再亚型，组内AD先)，供体重抽5000次，每次重排秩重拟合，百分位CI；全供体逐一留出重算范围。记录有效次数，失败不补抽。
+- 独立 R 从输入重算 DE、交互、全局与对比、LOSO；核对估计、SE、CI、P、Wald 和校正，最大绝对差<1e−10。历史 11-27 B_primary 同容差。图按原始估计及区间呈现。关联不推因果；共享供体非重复队列。
+- 历史只读 SHA256：11-27 primary_results.csv f8502fc49c6ccae26d3d0d9c39ff358204cd3f0b45bc62ab10bcf6b2dc869f1d；11-28 donor_subclass_proportions.csv 15621a736f9592bdabcb40882070ed871cb1617da0863d9c9ee0bb4275da81d1；11-25 donor_counts.csv e24f524fb2f942ec8eebdf4bbca190d5df8b3875b4ae75c6eb162daa01c03818；receipt 3f8a600118fe157a3f7dd9f2a619c30a8328ca0eb5a091bc281683ed8b33b5aa。

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this analysis code, please cite the accompanying manuscript."
+title: "Neuronal ZNF335–ANKLE2 Co-Expression and Cohort-Dependent Expression Changes in Alzheimer's Disease and Primary Tauopathies"
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Tengyuan"
+    orcid: "https://orcid.org/0009-0008-5265-6809"
+    affiliation: "Department of Biology, Shenzhen MSU-BIT University, Shenzhen, China"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: "MIT"
+keywords:
+  - Alzheimer's disease
+  - primary tauopathies
+  - single-nucleus RNA-seq
+  - ZNF335
+  - ANKLE2
+  - inhibitory neurons

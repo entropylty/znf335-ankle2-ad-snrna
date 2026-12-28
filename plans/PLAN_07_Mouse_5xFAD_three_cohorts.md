@@ -1,0 +1,11 @@
+# Three mouse cohorts: Zfp335 / Ankle2
+
+2026-11-19. Order: GSE168137, GSE143758, GSE233208; preserve all prior results. Hypothesis: both RNA abundances may change in the same direction in 5xFAD versus control; a distinct descriptive question is concordance between mouse-level abundances within 5xFAD. Neither implies temporal synchrony or causation.
+
+| Cohort | Primary assay and matched contrast | Design / controls |
+|---|---|---|
+| GSE168137 | Raw bulk RNA counts; 8-month cortex only | Animal is the unit; 5xFAD vs BL6 with sex as covariate; one cortex per animal, no hippocampal duplicate. |
+| GSE143758 | Unimputed hippocampal nuclear counts; author-annotated broad GABAergic nuclei in the deposited 7-month cohort | 5xFAD vs age-matched WT; aggregate technical libraries by verified animal. Keep author-reported age window; do not select age/subtypes by gene effects. Check sex, age and batch for identifiability; do not impute covariates. |
+| GSE233208 | Mouse Visium raw-count assay in author processed RDS; 8-month hippocampal spots if an author region label and animal join are identifiable | Aggregate spots to one vector per verified animal (combine repeat sections), sex covariate if available and identifiable. This is mixed tissue, not inhibitory cells. If region absent, leave primary unavailable, do not switch regions after viewing effects. |
+
+Measurement: animal-level pseudobulk where applicable, full-gene edgeR filterByExpr, TMM, limma-voom robust empirical Bayes, effect log2FC and 95% CI, and Holm correction over the fixed six target-by-dataset slots. Missing/unmeasurable slots stay NA. Require full-rank design, at least 3 verified animals per group, and >=20 inhibitory nuclei per contributing animal in the single-nucleus arm; 3/group is exploratory. Report same-direction effects as statistical support only if both terms pass Holm <0.05; otherwise report directions and uncertainty. Model-only Spearman r is descriptive at these subgroup sizes; never combine model and control to infer model-only coexpression. Preserve outcomes and check sample identity/no pooling, count scale, both target mappings, residual df, and coefficient arithmetic before review. Run each cohort in order and update `research summary.md`. No new wet work.
